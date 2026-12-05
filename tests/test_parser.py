@@ -41,3 +41,16 @@ def test_etiquetado():
 
 def test_meses():
     assert s.months_to_fetch(__import__("datetime").date(2026, 12, 5), 2) == [(2026, 12), (2027, 1)]
+
+
+def test_formato_real_shn_una_marea_por_fila():
+    """Estructura real del SHN: una marea por fila, día solo en la primera del día."""
+    html = (Path(__file__).parent / "fixtures" / "mar_del_plata_2026-12_recorte.html").read_text(encoding="utf-8")
+    ev = s.parse_month(html, 2026, 12)
+    assert len(ev) == 11  # 4 + 4 + 3; la tabla de estadísticas no genera mareas
+    dia1 = [(e["hora"], e["altura_m"]) for e in ev if e["fecha"] == "2026-12-01"]
+    assert dia1 == [("00:57", 1.04), ("05:59", 0.69), ("12:00", 1.64), ("20:31", 0.26)]
+    assert sum(e["fecha"] == "2026-12-16" for e in ev) == 3
+    s.label_extremes(ev)
+    tipos = [e["tipo"] for e in ev if e["fecha"] == "2026-12-01"]
+    assert tipos == [None, "bajamar", "pleamar", "bajamar"]  # el primero de la serie queda sin etiqueta

@@ -42,6 +42,11 @@ MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 
 log = logging.getLogger("shn")
 
+# Puertos que (según el SHN) solo tienen alturas horarias, sin tabla de pleamares/bajamares.
+# SUPUESTO a confirmar con el HTML crudo de esos puertos: si devuelven cero mareas se
+# informan como "omitidos" en estado.json en lugar de contarse como falla.
+SOLO_HORARIOS = ("canal punta indio (km 201.6)", "pilote norden")
+
 
 # --------------------------------------------------------------------------
 # utilidades
@@ -182,16 +187,27 @@ MIN_RE = re.compile(r"^\d{2}$")
 
 
 def parse_row_tokens(tokens: list[str]):
-    """[día, hora, altura, hora, altura, ...] -> (día, [(h, m, altura), ...])."""
+    """[día, hora, altura, ...] -> (día | None, [(h, m, altura), ...]).
+
+    Formatos soportados: una marea por fila con el día solo en la primera fila
+    del día (formato actual del SHN), o varias mareas en la misma fila.
+    """
     tokens = [t for t in tokens if t]
     while tokens and re.fullmatch(r"[^\W\d_]+\.?", tokens[0]):  # descarta "Lu", "Sáb"
         tokens.pop(0)
-    if not tokens or not INT_RE.match(tokens[0]):
+    if not tokens:
         return None
-    day = int(tokens[0])
-    if not 1 <= day <= 31:
-        return None
-    rest, i, events = tokens[1:], 0, []
+    if TIME_RE.match(tokens[0]):
+        # Fila sin día: el SHN pone el día solo en la primera marea de cada día.
+        day, rest = None, tokens
+    else:
+        if not INT_RE.match(tokens[0]):
+            return None
+        day = int(tokens[0])
+        if not 1 <= day <= 31:
+            return None
+        rest = tokens[1:]
+    i, events = 0, []
     while i < len(rest):
         t, step, h, mi = rest[i], 0, None, None
         mt = TIME_RE.match(t)
@@ -227,16 +243,18 @@ def parse_month(html: str, year: int, month: int) -> list[dict]:
                 parsed.append(p)
 
     last_day = monthrange(year, month)[1]
-    seen, out = set(), []
+    seen, out, current = set(), [], None
     for day, evs in parsed:
-        if day > last_day:
+        if day is not None:
+            current = day
+        if current is None or current > last_day:
             continue
         for h, mi, alt in evs:
-            key = (day, h, mi)
+            key = (current, h, mi)
             if key in seen:
                 continue
             seen.add(key)
-            out.append({"fecha": date(year, month, day).isoformat(),
+            out.append({"fecha": date(year, month, current).isoformat(),
                         "hora": f"{h:02d}:{mi:02d}", "altura_m": alt})
     out.sort(key=lambda e: (e["fecha"], e["hora"]))
     return out
@@ -251,11 +269,14 @@ def label_extremes(events: list[dict]) -> None:
     events.sort(key=lambda e: (e["fecha"], e["hora"]))
     n = len(events)
     for i, e in enumerate(events):
-        nb = [events[j]["altura_m"] for j in (i - 1, i + 1) if 0 <= j < n]
         h = e["altura_m"]
-        if nb and all(h > x for x in nb):
+        if i == 0 or i == n - 1:  # sin vecino a un lado no hay forma confiable de saberlo
+            e["tipo"] = None
+            continue
+        a, b = events[i - 1]["altura_m"], events[i + 1]["altura_m"]
+        if h > a and h > b:
             e["tipo"] = "pleamar"
-        elif nb and all(h < x for x in nb):
+        elif h < a and h < b:
             e["tipo"] = "bajamar"
         else:
             e["tipo"] = None
@@ -279,7 +300,7 @@ def merge_port(path: Path, label: str, new_events: list[dict], now_iso: str) -> 
     return doc
 
 
-def write_aggregates(now_iso: str, failures: list[dict]) -> None:
+def write_aggregates(now_iso: str, failures: list[dict], skipped: list[dict]) -> None:
     index, rows = [], []
     for p in sorted((DATA / "puertos").glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -297,7 +318,7 @@ def write_aggregates(now_iso: str, failures: list[dict]) -> None:
         w.writerow(["puerto", "fecha", "hora", "altura_m", "tipo"])
         w.writerows(rows)
     (DATA / "estado.json").write_text(json.dumps(
-        {"ultima_corrida": now_iso, "puertos": len(index), "fallas": failures},
+        {"ultima_corrida": now_iso, "puertos": len(index), "fallas": failures, "omitidos": skipped},
         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
@@ -352,7 +373,7 @@ def main() -> int:
         debug.mkdir(parents=True, exist_ok=True)
     (DATA / "puertos").mkdir(parents=True, exist_ok=True)
 
-    failures, total = [], 0
+    failures, skipped, total = [], [], 0
     log.info("%d puertos x %d meses", len(ports), len(periods))
     for label, pval in ports:
         events: list[dict] = []
@@ -371,15 +392,20 @@ def main() -> int:
                 events += evs
                 log.info("%-55s %d-%02d  %3d mareas", label, y, m, len(evs))
             except Exception as e:  # noqa: BLE001
-                log.error("%s %d-%02d: %s", label, y, m, e)
-                failures.append({"puerto": label, "periodo": f"{y}-{m:02d}", "error": str(e)})
+                if any(k in fold(label) for k in SOLO_HORARIOS) and isinstance(e, ValueError):
+                    log.warning("%s %d-%02d: sin pleamares/bajamares (¿solo alturas horarias?), se omite", label, y, m)
+                    skipped.append({"puerto": label, "periodo": f"{y}-{m:02d}",
+                                    "motivo": "sin pleamares/bajamares reconocibles"})
+                else:
+                    log.error("%s %d-%02d: %s", label, y, m, e)
+                    failures.append({"puerto": label, "periodo": f"{y}-{m:02d}", "error": str(e)})
             time.sleep(args.pausa)
         if events:
             merge_port(DATA / "puertos" / f"{slugify(label)}.json", label, events, now_iso)
             total += len(events)
 
-    write_aggregates(now_iso, failures)
-    log.info("listo: %d mareas, %d fallas", total, len(failures))
+    write_aggregates(now_iso, failures, skipped)
+    log.info("listo: %d mareas, %d fallas, %d omitidos", total, len(failures), len(skipped))
     if total == 0:
         return 2
     return 1 if failures else 0
