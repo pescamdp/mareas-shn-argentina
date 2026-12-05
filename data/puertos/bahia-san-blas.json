@@ -8,36 +8,138 @@
    "fecha": "2026-12-01",
    "hora": "01:38",
    "altura_m": 0.76,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-01",
+   "hora": "07:32",
+   "altura_m": 2.35,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-01",
+   "hora": "14:04",
+   "altura_m": 0.16,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-01",
+   "hora": "20:37",
+   "altura_m": 2.36,
    "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-02",
    "hora": "02:37",
    "altura_m": 0.72,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "08:31",
+   "altura_m": 2.26,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "14:56",
+   "altura_m": 0.26,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "21:29",
+   "altura_m": 2.38,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-03",
    "hora": "03:37",
    "altura_m": 0.67,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "09:32",
+   "altura_m": 2.18,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "15:50",
+   "altura_m": 0.37,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "22:20",
+   "altura_m": 2.39,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-04",
    "hora": "04:37",
    "altura_m": 0.61,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "10:35",
+   "altura_m": 2.11,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "16:43",
+   "altura_m": 0.49,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "23:10",
+   "altura_m": 2.4,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-05",
    "hora": "05:35",
    "altura_m": 0.53,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "11:39",
+   "altura_m": 2.06,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "17:37",
+   "altura_m": 0.61,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "23:59",
+   "altura_m": 2.4,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-06",
    "hora": "06:32",
    "altura_m": 0.46,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-06",
+   "hora": "12:42",
+   "altura_m": 2.02,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-06",
+   "hora": "18:30",
+   "altura_m": 0.73,
    "tipo": "bajamar"
   },
   {
@@ -47,82 +149,328 @@
    "tipo": "pleamar"
   },
   {
+   "fecha": "2026-12-07",
+   "hora": "07:26",
+   "altura_m": 0.38,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-07",
+   "hora": "13:43",
+   "altura_m": 2.01,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-07",
+   "hora": "19:22",
+   "altura_m": 0.83,
+   "tipo": "bajamar"
+  },
+  {
    "fecha": "2026-12-08",
    "hora": "01:32",
    "altura_m": 2.38,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "08:17",
+   "altura_m": 0.32,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "14:40",
+   "altura_m": 2.0,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "20:12",
+   "altura_m": 0.92,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-09",
    "hora": "02:17",
    "altura_m": 2.35,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "09:06",
+   "altura_m": 0.28,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "15:34",
+   "altura_m": 2.0,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "21:01",
+   "altura_m": 1.0,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-10",
    "hora": "03:00",
    "altura_m": 2.32,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "09:51",
+   "altura_m": 0.26,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "16:25",
+   "altura_m": 2.0,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "21:48",
+   "altura_m": 1.05,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-11",
    "hora": "03:42",
    "altura_m": 2.29,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "10:35",
+   "altura_m": 0.26,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "17:11",
+   "altura_m": 2.0,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "22:33",
+   "altura_m": 1.09,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-12",
    "hora": "04:24",
    "altura_m": 2.24,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "11:16",
+   "altura_m": 0.28,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "17:54",
+   "altura_m": 2.0,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "23:18",
+   "altura_m": 1.1,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-13",
    "hora": "05:06",
    "altura_m": 2.2,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "11:56",
+   "altura_m": 0.32,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "18:34",
+   "altura_m": 2.02,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-14",
    "hora": "00:04",
    "altura_m": 1.08,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "05:49",
+   "altura_m": 2.15,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "12:35",
+   "altura_m": 0.37,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "19:13",
+   "altura_m": 2.04,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-15",
    "hora": "00:50",
    "altura_m": 1.05,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "06:35",
+   "altura_m": 2.1,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "13:14",
+   "altura_m": 0.43,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "19:50",
+   "altura_m": 2.07,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-16",
    "hora": "01:38",
    "altura_m": 0.99,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "07:24",
+   "altura_m": 2.04,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "13:54",
+   "altura_m": 0.49,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "20:29",
+   "altura_m": 2.12,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-17",
    "hora": "02:28",
    "altura_m": 0.91,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "08:16",
+   "altura_m": 1.99,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "14:36",
+   "altura_m": 0.55,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "21:08",
+   "altura_m": 2.18,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-18",
    "hora": "03:21",
    "altura_m": 0.81,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "09:12",
+   "altura_m": 1.95,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "15:20",
+   "altura_m": 0.61,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "21:51",
+   "altura_m": 2.25,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-19",
    "hora": "04:14",
    "altura_m": 0.7,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "10:10",
+   "altura_m": 1.92,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "16:07",
+   "altura_m": 0.67,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "22:35",
+   "altura_m": 2.32,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-20",
    "hora": "05:09",
    "altura_m": 0.59,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "11:11",
+   "altura_m": 1.92,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "16:58",
+   "altura_m": 0.73,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "23:22",
+   "altura_m": 2.39,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-21",
@@ -131,65 +479,251 @@
    "tipo": "bajamar"
   },
   {
+   "fecha": "2026-12-21",
+   "hora": "12:11",
+   "altura_m": 1.93,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-21",
+   "hora": "17:51",
+   "altura_m": 0.77,
+   "tipo": "bajamar"
+  },
+  {
    "fecha": "2026-12-22",
    "hora": "00:11",
    "altura_m": 2.45,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "06:57",
+   "altura_m": 0.34,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "13:11",
+   "altura_m": 1.97,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "18:45",
+   "altura_m": 0.8,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-23",
    "hora": "01:01",
    "altura_m": 2.5,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "07:49",
+   "altura_m": 0.23,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "14:10",
+   "altura_m": 2.03,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "19:41",
+   "altura_m": 0.82,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-24",
    "hora": "01:52",
    "altura_m": 2.54,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "08:41",
+   "altura_m": 0.13,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "15:06",
+   "altura_m": 2.1,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "20:38",
+   "altura_m": 0.82,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-25",
    "hora": "02:45",
    "altura_m": 2.55,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "09:32",
+   "altura_m": 0.06,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "16:00",
+   "altura_m": 2.17,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "21:35",
+   "altura_m": 0.81,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-26",
    "hora": "03:37",
    "altura_m": 2.55,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "10:23",
+   "altura_m": 0.03,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "16:52",
+   "altura_m": 2.24,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "22:31",
+   "altura_m": 0.79,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-27",
    "hora": "04:31",
    "altura_m": 2.52,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "11:13",
+   "altura_m": 0.02,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "17:43",
+   "altura_m": 2.3,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "23:28",
+   "altura_m": 0.76,
+   "tipo": "bajamar"
   },
   {
    "fecha": "2026-12-28",
    "hora": "05:25",
    "altura_m": 2.47,
-   "tipo": null
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "12:02",
+   "altura_m": 0.06,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "18:33",
+   "altura_m": 2.35,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-29",
    "hora": "00:24",
    "altura_m": 0.72,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "06:20",
+   "altura_m": 2.4,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "12:51",
+   "altura_m": 0.12,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "19:22",
+   "altura_m": 2.38,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-30",
    "hora": "01:21",
    "altura_m": 0.68,
-   "tipo": null
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "07:16",
+   "altura_m": 2.32,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "13:41",
+   "altura_m": 0.22,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "20:11",
+   "altura_m": 2.4,
+   "tipo": "pleamar"
   },
   {
    "fecha": "2026-12-31",
    "hora": "02:18",
    "altura_m": 0.64,
    "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "08:14",
+   "altura_m": 2.22,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "14:31",
+   "altura_m": 0.34,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "21:00",
+   "altura_m": 2.41,
+   "tipo": null
   }
  ],
- "actualizado": "2026-12-05T20:00:09Z"
+ "actualizado": "2026-12-05T20:27:49Z"
 }
