@@ -1,0 +1,59 @@
+name: Actualizar mareas SHN
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mareas
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Descargar mareas (3 meses por puerto)
+        id: scrape
+        continue-on-error: true
+        run: python scripts/shn_mareas.py --meses 3 --debug-dir debug
+
+      - name: Guardar HTML crudo si algo falló
+        if: steps.scrape.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-html
+          path: debug/
+          retention-days: 14
+
+      - name: Commit de los datos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git commit -m "mareas: actualización $(date -u +%F)"
+            git push
+          fi
+
+      - name: Marcar la corrida como fallida si hubo errores
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "El scraper reportó fallas; revisá data/estado.json y el artefacto debug-html."
+          exit 1
