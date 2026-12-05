@@ -1,0 +1,195 @@
+{
+ "puerto": "ISLA MARTÍN GARCÍA",
+ "slug": "isla-martin-garcia",
+ "huso_horario": "UTC-3",
+ "fuente": "https://www.hidro.gov.ar/oceanografia/tmareas/Form_TMareas.asp?op=1",
+ "mareas": [
+  {
+   "fecha": "2026-12-01",
+   "hora": "02:16",
+   "altura_m": 1.56,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "03:19",
+   "altura_m": 1.53,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "04:18",
+   "altura_m": 1.48,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "05:15",
+   "altura_m": 1.41,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "06:14",
+   "altura_m": 1.33,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-06",
+   "hora": "01:03",
+   "altura_m": 0.64,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-07",
+   "hora": "02:08",
+   "altura_m": 0.67,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "03:06",
+   "altura_m": 0.7,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "03:58",
+   "altura_m": 0.76,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "04:46",
+   "altura_m": 0.81,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "05:33",
+   "altura_m": 0.87,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "06:19",
+   "altura_m": 0.91,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "07:04",
+   "altura_m": 0.92,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "00:47",
+   "altura_m": 1.27,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "01:37",
+   "altura_m": 1.29,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "02:25",
+   "altura_m": 1.3,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "03:12",
+   "altura_m": 1.32,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "03:57",
+   "altura_m": 1.33,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "04:42",
+   "altura_m": 1.33,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "05:30",
+   "altura_m": 1.32,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-21",
+   "hora": "06:23",
+   "altura_m": 1.31,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "07:16",
+   "altura_m": 1.29,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "01:30",
+   "altura_m": 0.75,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "02:51",
+   "altura_m": 0.77,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "03:55",
+   "altura_m": 0.8,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "04:58",
+   "altura_m": 0.84,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "06:02",
+   "altura_m": 0.87,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "07:06",
+   "altura_m": 0.9,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "00:59",
+   "altura_m": 1.57,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "02:03",
+   "altura_m": 1.53,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "03:04",
+   "altura_m": 1.48,
+   "tipo": "bajamar"
+  }
+ ],
+ "actualizado": "2026-12-05T20:00:09Z"
+}

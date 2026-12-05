@@ -1,0 +1,195 @@
+{
+ "puerto": "SAN CLEMENTE DEL TUYÚ (Muelle)",
+ "slug": "san-clemente-del-tuyu-muelle",
+ "huso_horario": "UTC-3",
+ "fuente": "https://www.hidro.gov.ar/oceanografia/tmareas/Form_TMareas.asp?op=1",
+ "mareas": [
+  {
+   "fecha": "2026-12-01",
+   "hora": "03:03",
+   "altura_m": 1.05,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "04:07",
+   "altura_m": 1.02,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "05:10",
+   "altura_m": 1.02,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "00:34",
+   "altura_m": 0.63,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "01:32",
+   "altura_m": 0.67,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-06",
+   "hora": "02:19",
+   "altura_m": 0.7,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-07",
+   "hora": "02:58",
+   "altura_m": 0.73,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "03:31",
+   "altura_m": 0.74,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "04:01",
+   "altura_m": 0.73,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "04:29",
+   "altura_m": 0.71,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "04:56",
+   "altura_m": 0.67,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "05:24",
+   "altura_m": 0.63,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "05:54",
+   "altura_m": 0.6,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "00:09",
+   "altura_m": 0.97,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "00:37",
+   "altura_m": 0.95,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "01:12",
+   "altura_m": 0.94,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "01:55",
+   "altura_m": 0.95,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "02:49",
+   "altura_m": 0.99,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "03:50",
+   "altura_m": 1.05,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "04:52",
+   "altura_m": 1.14,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-21",
+   "hora": "00:19",
+   "altura_m": 0.7,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "01:10",
+   "altura_m": 0.66,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "02:02",
+   "altura_m": 0.61,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "02:54",
+   "altura_m": 0.54,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "03:47",
+   "altura_m": 0.46,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "04:40",
+   "altura_m": 0.39,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "05:34",
+   "altura_m": 0.32,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "00:42",
+   "altura_m": 1.15,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "01:43",
+   "altura_m": 1.12,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "02:42",
+   "altura_m": 1.11,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "03:41",
+   "altura_m": 1.11,
+   "tipo": null
+  }
+ ],
+ "actualizado": "2026-12-05T20:00:09Z"
+}

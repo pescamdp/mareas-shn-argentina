@@ -1,0 +1,195 @@
+{
+ "puerto": "PUNTA QUILLA (Puerto Santa Cruz)",
+ "slug": "punta-quilla-puerto-santa-cruz",
+ "huso_horario": "UTC-3",
+ "fuente": "https://www.hidro.gov.ar/oceanografia/tmareas/Form_TMareas.asp?op=1",
+ "mareas": [
+  {
+   "fecha": "2026-12-01",
+   "hora": "04:15",
+   "altura_m": 10.03,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "05:25",
+   "altura_m": 9.81,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "00:23",
+   "altura_m": 2.32,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "01:26",
+   "altura_m": 2.42,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "02:26",
+   "altura_m": 2.45,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-06",
+   "hora": "03:21",
+   "altura_m": 2.47,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-07",
+   "hora": "04:12",
+   "altura_m": 2.53,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "04:58",
+   "altura_m": 2.67,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "05:41",
+   "altura_m": 2.87,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "06:20",
+   "altura_m": 3.13,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "00:18",
+   "altura_m": 9.83,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "00:52",
+   "altura_m": 9.64,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "01:27",
+   "altura_m": 9.47,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "02:02",
+   "altura_m": 9.33,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "02:41",
+   "altura_m": 9.25,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "03:23",
+   "altura_m": 9.22,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "04:12",
+   "altura_m": 9.24,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "05:06",
+   "altura_m": 9.35,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "06:06",
+   "altura_m": 9.55,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "00:51",
+   "altura_m": 3.11,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-21",
+   "hora": "01:53",
+   "altura_m": 2.96,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "02:57",
+   "altura_m": 2.72,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "03:59",
+   "altura_m": 2.43,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "04:59",
+   "altura_m": 2.12,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "05:56",
+   "altura_m": 1.86,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "00:19",
+   "altura_m": 11.44,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "01:10",
+   "altura_m": 11.43,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "02:02",
+   "altura_m": 11.27,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "02:55",
+   "altura_m": 10.97,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "03:50",
+   "altura_m": 10.58,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "04:48",
+   "altura_m": 10.17,
+   "tipo": "bajamar"
+  }
+ ],
+ "actualizado": "2026-12-05T20:00:09Z"
+}

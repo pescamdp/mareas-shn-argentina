@@ -1,0 +1,195 @@
+{
+ "puerto": "PUERTO DE BUENOS AIRES (Muelle de Pescadores)",
+ "slug": "puerto-de-buenos-aires-muelle-de-pescadores",
+ "huso_horario": "UTC-3",
+ "fuente": "https://www.hidro.gov.ar/oceanografia/tmareas/Form_TMareas.asp?op=1",
+ "mareas": [
+  {
+   "fecha": "2026-12-01",
+   "hora": "00:08",
+   "altura_m": 1.67,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "01:23",
+   "altura_m": 1.65,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "02:36",
+   "altura_m": 1.62,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "03:43",
+   "altura_m": 1.58,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "04:45",
+   "altura_m": 1.52,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-06",
+   "hora": "05:41",
+   "altura_m": 1.45,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-07",
+   "hora": "00:31",
+   "altura_m": 0.66,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "01:35",
+   "altura_m": 0.72,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "02:34",
+   "altura_m": 0.77,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "03:27",
+   "altura_m": 0.81,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "04:14",
+   "altura_m": 0.84,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "04:56",
+   "altura_m": 0.86,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "05:35",
+   "altura_m": 0.85,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "06:13",
+   "altura_m": 0.84,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "06:53",
+   "altura_m": 0.82,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "07:36",
+   "altura_m": 0.8,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "00:29",
+   "altura_m": 1.46,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "01:13",
+   "altura_m": 1.47,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "02:02",
+   "altura_m": 1.48,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "02:53",
+   "altura_m": 1.47,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-21",
+   "hora": "03:47",
+   "altura_m": 1.45,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "04:41",
+   "altura_m": 1.42,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "05:34",
+   "altura_m": 1.36,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "01:14",
+   "altura_m": 0.68,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "02:31",
+   "altura_m": 0.7,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "03:42",
+   "altura_m": 0.7,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "04:50",
+   "altura_m": 0.7,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "05:56",
+   "altura_m": 0.71,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "06:58",
+   "altura_m": 0.71,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "00:18",
+   "altura_m": 1.72,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "01:26",
+   "altura_m": 1.69,
+   "tipo": "bajamar"
+  }
+ ],
+ "actualizado": "2026-12-05T20:00:09Z"
+}

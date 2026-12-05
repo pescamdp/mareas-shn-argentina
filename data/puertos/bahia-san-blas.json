@@ -1,0 +1,195 @@
+{
+ "puerto": "BAHÍA SAN BLAS",
+ "slug": "bahia-san-blas",
+ "huso_horario": "UTC-3",
+ "fuente": "https://www.hidro.gov.ar/oceanografia/tmareas/Form_TMareas.asp?op=1",
+ "mareas": [
+  {
+   "fecha": "2026-12-01",
+   "hora": "01:38",
+   "altura_m": 0.76,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "02:37",
+   "altura_m": 0.72,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "03:37",
+   "altura_m": 0.67,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "04:37",
+   "altura_m": 0.61,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "05:35",
+   "altura_m": 0.53,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-06",
+   "hora": "06:32",
+   "altura_m": 0.46,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-07",
+   "hora": "00:46",
+   "altura_m": 2.39,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "01:32",
+   "altura_m": 2.38,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "02:17",
+   "altura_m": 2.35,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "03:00",
+   "altura_m": 2.32,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "03:42",
+   "altura_m": 2.29,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "04:24",
+   "altura_m": 2.24,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "05:06",
+   "altura_m": 2.2,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "00:04",
+   "altura_m": 1.08,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "00:50",
+   "altura_m": 1.05,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "01:38",
+   "altura_m": 0.99,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "02:28",
+   "altura_m": 0.91,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "03:21",
+   "altura_m": 0.81,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "04:14",
+   "altura_m": 0.7,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "05:09",
+   "altura_m": 0.59,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-21",
+   "hora": "06:03",
+   "altura_m": 0.46,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "00:11",
+   "altura_m": 2.45,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "01:01",
+   "altura_m": 2.5,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "01:52",
+   "altura_m": 2.54,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "02:45",
+   "altura_m": 2.55,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "03:37",
+   "altura_m": 2.55,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "04:31",
+   "altura_m": 2.52,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "05:25",
+   "altura_m": 2.47,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "00:24",
+   "altura_m": 0.72,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "01:21",
+   "altura_m": 0.68,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "02:18",
+   "altura_m": 0.64,
+   "tipo": "bajamar"
+  }
+ ],
+ "actualizado": "2026-12-05T20:00:09Z"
+}

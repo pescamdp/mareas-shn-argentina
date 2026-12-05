@@ -1,0 +1,381 @@
+{
+ "actualizado": "2026-12-05T20:00:09Z",
+ "puertos": [
+  {
+   "puerto": "ATALAYA",
+   "slug": "atalaya",
+   "archivo": "puertos/atalaya.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "BAHÍA AGUIRRE",
+   "slug": "bahia-aguirre",
+   "archivo": "puertos/bahia-aguirre.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "BAHÍA BUEN SUCESO",
+   "slug": "bahia-buen-suceso",
+   "archivo": "puertos/bahia-buen-suceso.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "BAHÍA CROSSLEY (Isla de los Estados)",
+   "slug": "bahia-crossley-isla-de-los-estados",
+   "archivo": "puertos/bahia-crossley-isla-de-los-estados.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "BAHÍA SAN BLAS",
+   "slug": "bahia-san-blas",
+   "archivo": "puertos/bahia-san-blas.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "BAHÍA SAN SEBASTIÁN",
+   "slug": "bahia-san-sebastian",
+   "archivo": "puertos/bahia-san-sebastian.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "BAHÍA THETIS",
+   "slug": "bahia-thetis",
+   "archivo": "puertos/bahia-thetis.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "BAHÍA USHUAIA",
+   "slug": "bahia-ushuaia",
+   "archivo": "puertos/bahia-ushuaia.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "CALETA BRENT (Isla de los Estados)",
+   "slug": "caleta-brent-isla-de-los-estados",
+   "archivo": "puertos/caleta-brent-isla-de-los-estados.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "CALETA LA MISIÓN",
+   "slug": "caleta-la-mision",
+   "archivo": "puertos/caleta-la-mision.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "CALETA PAULA",
+   "slug": "caleta-paula",
+   "archivo": "puertos/caleta-paula.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "CALETA SAN PABLO",
+   "slug": "caleta-san-pablo",
+   "archivo": "puertos/caleta-san-pablo.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "CANAL PRINCIPAL A BAHÍA BLANCA (Par 12 a 16)",
+   "slug": "canal-principal-a-bahia-blanca-par-12-a-16",
+   "archivo": "puertos/canal-principal-a-bahia-blanca-par-12-a-16.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "CANAL PUNTA INDIO (Oyarvide - Km 133)",
+   "slug": "canal-punta-indio-oyarvide-km-133",
+   "archivo": "puertos/canal-punta-indio-oyarvide-km-133.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "CARGADERO DE PUNTA COLORADA",
+   "slug": "cargadero-de-punta-colorada",
+   "archivo": "puertos/cargadero-de-punta-colorada.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "ESTRECHO DE MAGALLANES (Boca Oriental)",
+   "slug": "estrecho-de-magallanes-boca-oriental",
+   "archivo": "puertos/estrecho-de-magallanes-boca-oriental.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "FONDEADERO SAN ROMÁN (Golfo San José)",
+   "slug": "fondeadero-san-roman-golfo-san-jose",
+   "archivo": "puertos/fondeadero-san-roman-golfo-san-jose.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "ISLA MARTÍN GARCÍA",
+   "slug": "isla-martin-garcia",
+   "archivo": "puertos/isla-martin-garcia.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "ISLAS DE AÑO NUEVO (Isla Observatorio)",
+   "slug": "islas-de-ano-nuevo-isla-observatorio",
+   "archivo": "puertos/islas-de-ano-nuevo-isla-observatorio.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "MAR DE AJÓ",
+   "slug": "mar-de-ajo",
+   "archivo": "puertos/mar-de-ajo.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "MONTE HERMOSO",
+   "slug": "monte-hermoso",
+   "archivo": "puertos/monte-hermoso.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "MUELLE EL TURBIO (Puerto Río Gallegos)",
+   "slug": "muelle-el-turbio-puerto-rio-gallegos",
+   "archivo": "puertos/muelle-el-turbio-puerto-rio-gallegos.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PINAMAR",
+   "slug": "pinamar",
+   "archivo": "puertos/pinamar.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO ARGENTINO (Isla Soledad, Islas Malvinas)",
+   "slug": "puerto-argentino-isla-soledad-islas-malvinas",
+   "archivo": "puertos/puerto-argentino-isla-soledad-islas-malvinas.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO BELGRANO",
+   "slug": "puerto-belgrano",
+   "archivo": "puertos/puerto-belgrano.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO COMODORO RIVADAVIA",
+   "slug": "puerto-comodoro-rivadavia",
+   "archivo": "puertos/puerto-comodoro-rivadavia.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO DE BUENOS AIRES (Muelle de Pescadores)",
+   "slug": "puerto-de-buenos-aires-muelle-de-pescadores",
+   "archivo": "puertos/puerto-de-buenos-aires-muelle-de-pescadores.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO DESEADO",
+   "slug": "puerto-deseado",
+   "archivo": "puertos/puerto-deseado.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO INGENIERO WHITE",
+   "slug": "puerto-ingeniero-white",
+   "archivo": "puertos/puerto-ingeniero-white.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO LA PLATA",
+   "slug": "puerto-la-plata",
+   "archivo": "puertos/puerto-la-plata.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO MADRYN",
+   "slug": "puerto-madryn",
+   "archivo": "puertos/puerto-madryn.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO MAR DEL PLATA",
+   "slug": "puerto-mar-del-plata",
+   "archivo": "puertos/puerto-mar-del-plata.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO QUEQUÉN",
+   "slug": "puerto-quequen",
+   "archivo": "puertos/puerto-quequen.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO RAWSON",
+   "slug": "puerto-rawson",
+   "archivo": "puertos/puerto-rawson.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO RÍO GRANDE (Exterior)",
+   "slug": "puerto-rio-grande-exterior",
+   "archivo": "puertos/puerto-rio-grande-exterior.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO ROSALES",
+   "slug": "puerto-rosales",
+   "archivo": "puertos/puerto-rosales.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO SAN ANTONIO (Muelle de Ultramar)",
+   "slug": "puerto-san-antonio-muelle-de-ultramar",
+   "archivo": "puertos/puerto-san-antonio-muelle-de-ultramar.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO SAN JUAN DEL SALVAMENTO (Isla de los Estados)",
+   "slug": "puerto-san-juan-del-salvamento-isla-de-los-estados",
+   "archivo": "puertos/puerto-san-juan-del-salvamento-isla-de-los-estados.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO SAN JULIÁN (Punta Peña)",
+   "slug": "puerto-san-julian-punta-pena",
+   "archivo": "puertos/puerto-san-julian-punta-pena.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO SANTA ELENA",
+   "slug": "puerto-santa-elena",
+   "archivo": "puertos/puerto-santa-elena.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUERTO VANCOUVER (Isla de los Estados)",
+   "slug": "puerto-vancouver-isla-de-los-estados",
+   "archivo": "puertos/puerto-vancouver-isla-de-los-estados.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUNTA LOYOLA (Muelle Presidente Illia)",
+   "slug": "punta-loyola-muelle-presidente-illia",
+   "archivo": "puertos/punta-loyola-muelle-presidente-illia.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "PUNTA QUILLA (Puerto Santa Cruz)",
+   "slug": "punta-quilla-puerto-santa-cruz",
+   "archivo": "puertos/punta-quilla-puerto-santa-cruz.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "RÍO NEGRO (Punta Redonda)",
+   "slug": "rio-negro-punta-redonda",
+   "archivo": "puertos/rio-negro-punta-redonda.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "SAN CLEMENTE DEL TUYÚ (Muelle)",
+   "slug": "san-clemente-del-tuyu-muelle",
+   "archivo": "puertos/san-clemente-del-tuyu-muelle.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "SAN FERNANDO",
+   "slug": "san-fernando",
+   "archivo": "puertos/san-fernando.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  },
+  {
+   "puerto": "SANTA TERESITA",
+   "slug": "santa-teresita",
+   "archivo": "puertos/santa-teresita.json",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "registros": 31
+  }
+ ]
+}

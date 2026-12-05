@@ -1,0 +1,195 @@
+{
+ "puerto": "MUELLE EL TURBIO (Puerto Río Gallegos)",
+ "slug": "muelle-el-turbio-puerto-rio-gallegos",
+ "huso_horario": "UTC-3",
+ "fuente": "https://www.hidro.gov.ar/oceanografia/tmareas/Form_TMareas.asp?op=1",
+ "mareas": [
+  {
+   "fecha": "2026-12-01",
+   "hora": "03:52",
+   "altura_m": 11.06,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-02",
+   "hora": "04:53",
+   "altura_m": 10.67,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-03",
+   "hora": "00:00",
+   "altura_m": 2.46,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "hora": "01:01",
+   "altura_m": 2.78,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-05",
+   "hora": "02:02",
+   "altura_m": 2.98,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-06",
+   "hora": "02:59",
+   "altura_m": 3.09,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-07",
+   "hora": "03:50",
+   "altura_m": 3.16,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-08",
+   "hora": "04:34",
+   "altura_m": 3.25,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-09",
+   "hora": "05:13",
+   "altura_m": 3.36,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-10",
+   "hora": "05:46",
+   "altura_m": 3.45,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-11",
+   "hora": "06:16",
+   "altura_m": 3.52,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-12",
+   "hora": "00:33",
+   "altura_m": 10.52,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "01:08",
+   "altura_m": 10.4,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "01:44",
+   "altura_m": 10.24,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "02:21",
+   "altura_m": 10.04,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "03:00",
+   "altura_m": 9.83,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-17",
+   "hora": "03:43",
+   "altura_m": 9.67,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "hora": "04:35",
+   "altura_m": 9.6,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "hora": "05:38",
+   "altura_m": 9.68,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "00:33",
+   "altura_m": 3.6,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-21",
+   "hora": "01:38",
+   "altura_m": 3.43,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-22",
+   "hora": "02:46",
+   "altura_m": 3.13,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-23",
+   "hora": "03:52",
+   "altura_m": 2.75,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-24",
+   "hora": "04:55",
+   "altura_m": 2.38,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-25",
+   "hora": "05:53",
+   "altura_m": 2.08,
+   "tipo": "bajamar"
+  },
+  {
+   "fecha": "2026-12-26",
+   "hora": "00:06",
+   "altura_m": 12.59,
+   "tipo": "pleamar"
+  },
+  {
+   "fecha": "2026-12-27",
+   "hora": "00:56",
+   "altura_m": 12.58,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "01:44",
+   "altura_m": 12.38,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "02:32",
+   "altura_m": 12.02,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "03:21",
+   "altura_m": 11.54,
+   "tipo": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "04:14",
+   "altura_m": 11.01,
+   "tipo": "bajamar"
+  }
+ ],
+ "actualizado": "2026-12-05T20:00:09Z"
+}
