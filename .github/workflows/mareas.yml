@@ -1,8 +1,11 @@
 name: Actualizar mareas SHN
 
+# El sitio del SHN se cae seguido. Por eso la tarea corre cada 3 horas y baja solo lo que falta
+# (--faltantes): lo que consigue lo guarda y la próxima corrida sigue desde ahí. Cuando ya está todo,
+# la corrida hace una sola consulta y termina sin cambios.
 on:
   schedule:
-    - cron: "17 9 * * 1"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,10 +30,20 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Descargar mareas (3 meses por puerto)
+      # Códigos de salida: 0 bien · 3 el SHN no respondió o se cortó (no es falla: se reintenta solo)
+      # 1 o 2 la página del SHN cambió o vino con datos que no coinciden (eso sí hay que revisarlo)
+      - name: Descargar mareas (lo que falte, de este mes a 12 meses adelante)
         id: scrape
         continue-on-error: true
-        run: python scripts/shn_mareas.py --meses 3 --debug-dir debug
+        run: |
+          set +e
+          python scripts/shn_mareas.py --meses 13 --faltantes --max-minutos 35 --debug-dir debug
+          rc=$?
+          if [ "$rc" = "3" ]; then
+            echo "El SHN no respondió o se cortó: lo bajado queda guardado y se reintenta en la próxima corrida."
+            exit 0
+          fi
+          exit $rc
 
       - name: Guardar HTML crudo si algo falló
         if: steps.scrape.outcome == 'failure'
