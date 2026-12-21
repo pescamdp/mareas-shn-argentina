@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T14:42:37Z",
+ "actualizado": "2026-12-21T15:22:07Z",
  "puertos": [
   {
    "puerto": "ATALAYA",
@@ -95,7 +95,7 @@
    "archivo": "puertos/caleta-brent-isla-de-los-estados.json",
    "desde": "2026-12-01",
    "hasta": "2027-12-31",
-   "registros": 820,
+   "registros": 1530,
    "codigo_shn": "CBRE",
    "lat": -54.83333,
    "lng": -64.36667
@@ -150,7 +150,7 @@
    "archivo": "puertos/canal-punta-indio-km-201-6.json",
    "desde": "2027-01-01",
    "hasta": "2027-12-31",
-   "registros": 4368,
+   "registros": 8760,
    "codigo_shn": "PIND",
    "lat": -35.16667,
    "lng": -56.36667
@@ -205,7 +205,7 @@
    "archivo": "puertos/isla-martin-garcia.json",
    "desde": "2026-12-01",
    "hasta": "2027-12-31",
-   "registros": 1294,
+   "registros": 1530,
    "codigo_shn": "MAGA",
    "lat": -34.18333,
    "lng": -58.25
@@ -447,7 +447,7 @@
    "archivo": "puertos/puerto-santa-elena.json",
    "desde": "2026-12-01",
    "hasta": "2027-12-31",
-   "registros": 1066,
+   "registros": 1530,
    "codigo_shn": "SELE",
    "lat": -44.51667,
    "lng": -65.36667
@@ -502,7 +502,7 @@
    "archivo": "puertos/san-clemente-del-tuyu-muelle.json",
    "desde": "2026-12-01",
    "hasta": "2027-12-31",
-   "registros": 1410,
+   "registros": 1530,
    "codigo_shn": "SCLE",
    "lat": -36.35,
    "lng": -56.71667
