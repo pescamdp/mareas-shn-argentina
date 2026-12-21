@@ -55,6 +55,61 @@ DEBUG_DIR: Path | None = None  # si se indica --debug-dir, ahí se guardan pági
 # si devuelven cero mareas se informan como "omitidos" en estado.json, no como falla.
 SOLO_HORARIOS = ("canal punta indio (km 201.6)", "pilote norden")
 
+# Lista de puertos del SHN (página de diciembre de 2026). Se usa cuando la página principal no responde:
+# a veces la portada del SHN no carga pero las tablas por dirección directa sí.
+PUERTOS_CONOCIDOS = [
+    ("ATAL", "Atalaya"),
+    ("AGUI", "Bahía Aguirre"),
+    ("SUCE", "Bahía Buen Suceso"),
+    ("CROS", "Bahía Crossley (Isla De Los Estados)"),
+    ("SANB", "Bahía San Blas"),
+    ("SSEB", "Bahía San Sebastián"),
+    ("THET", "Bahía Thetis"),
+    ("USHU", "Bahía Ushuaia"),
+    ("CBRE", "Caleta Brent (Isla De Los Estados)"),
+    ("LAMI", "Caleta La Misión"),
+    ("CPAU", "Caleta Paula"),
+    ("SPAB", "Caleta San Pablo"),
+    ("BBLA", "Canal Principal A Bahía Blanca (Par 12 A 16)"),
+    ("PIND", "Canal Punta Indio (Km 201.6)"),
+    ("OYAR", "Canal Punta Indio (Oyarvide - Km 133)"),
+    ("PCOL", "Cargadero De Punta Colorada"),
+    ("EMAG", "Estrecho De Magallanes (Boca Oriental)"),
+    ("SROM", "Fondeadero San Román (Golfo San José)"),
+    ("MAGA", "Isla Martín García"),
+    ("ANUE", "Islas De Año Nuevo (Isla Observatorio)"),
+    ("MAJO", "Mar De Ajó"),
+    ("MHER", "Monte Hermoso"),
+    ("TURB", "Muelle El Turbio (Puerto Río Gallegos)"),
+    ("NORD", "Pilote Norden - Administración Binacional"),
+    ("PINA", "Pinamar"),
+    ("PARG", "Puerto Argentino (Isla Soledad, Islas Malvinas)"),
+    ("BELG", "Puerto Belgrano"),
+    ("COMO", "Puerto Comodoro Rivadavia"),
+    ("BSAS", "Puerto De Buenos Aires (Muelle De Pescadores)"),
+    ("PDES", "Puerto Deseado"),
+    ("IWHI", "Puerto Ingeniero White"),
+    ("LPLA", "Puerto La Plata"),
+    ("MADR", "Puerto Madryn"),
+    ("MARD", "Puerto Mar Del Plata"),
+    ("QUEQ", "Puerto Quequén"),
+    ("RAWS", "Puerto Rawson"),
+    ("RIOG", "Puerto Río Grande (Exterior)"),
+    ("ROSA", "Puerto Rosales"),
+    ("SANT", "Puerto San Antonio (Muelle De Ultramar)"),
+    ("SJUA", "Puerto San Juan Del Salvamento (Isla De Los Estados)"),
+    ("SJUL", "Puerto San Julián (Punta Peña)"),
+    ("SELE", "Puerto Santa Elena"),
+    ("VANC", "Puerto Vancouver (Isla De Los Estados)"),
+    ("LOYO", "Punta Loyola (Muelle Presidente Illia)"),
+    ("QUIL", "Punta Quilla (Puerto Santa Cruz)"),
+    ("RION", "Río Negro (Punta Redonda)"),
+    ("SCLE", "San Clemente Del Tuyú (Muelle)"),
+    ("SANF", "San Fernando"),
+    ("STER", "Santa Teresita")
+]
+ANIOS_CONOCIDOS = [2025, 2026, 2027]
+
 USER_AGENT = ("mareas-shn-argentina/2.0 (+https://github.com/pescamdp/mareas-shn-argentina; "
               "descarga moderada de tablas públicas)")
 
@@ -118,7 +173,7 @@ def request(session: requests.Session, url: str, retries: int = 2, **kw):
 # --------------------------------------------------------------------------
 def leer_portada(session) -> tuple[list[tuple[str, str]], list[int]]:
     """Lista de puertos [(código, nombre)] y años publicados, leídos de la página."""
-    r = request(session, PAGINA, params={"op": OP})
+    r = request(session, PAGINA, retries=1, params={"op": OP}, timeout=(15, 30))
     guardar("portada.html", r.text)
     soup = BeautifulSoup(r.text, "html.parser")
     sel_p = soup.find("select", attrs={"name": "puerto"})
@@ -138,7 +193,16 @@ def leer_portada(session) -> tuple[list[tuple[str, str]], list[int]]:
             anios.append(int(m[1]))
     if not puertos or not anios:
         raise RuntimeError("La lista de puertos o de años del SHN vino vacía. Revisá debug/portada.html.")
-    return puertos, sorted(set(anios))
+    anios = sorted(set(anios))
+    try:  # se guarda para poder calcular el avance aunque, la próxima vez, el SHN no responda
+        cache = {"puertos": puertos, "anios": anios}
+        f = DATA / "shn_portada.json"
+        if not f.exists() or json.loads(f.read_text(encoding="utf-8")) != json.loads(json.dumps(cache)):
+            DATA.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except (OSError, ValueError):
+        pass
+    return puertos, anios
 
 
 def consultar(session, codigo: str, y: int, m: int) -> str:
@@ -225,6 +289,11 @@ def parse_ficha(html: str) -> dict:
         return {}
     datos = {fold(dt.get_text(" ")): clean(dd.get_text(" "))
              for dt, dd in zip(dl.find_all("dt"), dl.find_all("dd"))}
+    return ficha_de_datos(datos)
+
+
+def ficha_de_datos(datos: dict) -> dict:
+    datos = {fold(k): clean(v) for k, v in datos.items()}
     out = {}
     pos = datos.get("posicion", "")
     if pos:
@@ -341,6 +410,138 @@ def months_to_fetch(start: date, n: int) -> list[tuple[int, int]]:
     return out
 
 
+class Avance:
+    """Porcentaje completado (meses de puerto ya bajados sobre el total pedido).
+    Se muestra en cada línea y, en Windows, también en el título de la ventana."""
+    def __init__(self, total: int, hechos: int):
+        self.total, self.hechos = max(total, 1), hechos
+
+    def sumar(self, n: int = 1) -> None:
+        self.hechos = min(self.total, self.hechos + n)
+        self.titulo()
+
+    @property
+    def pct(self) -> int:
+        return int(100 * self.hechos / self.total)
+
+    def texto(self) -> str:
+        return f"{self.pct}% ({self.hechos} de {self.total} meses)"
+
+    def titulo(self) -> None:
+        if os.name == "nt":
+            try:
+                import ctypes
+                ctypes.windll.kernel32.SetConsoleTitleW(f"Mareas SHN - {self.pct}% completado")
+            except Exception:  # noqa: BLE001
+                pass
+
+
+def avance_guardado(periods: list[tuple[int, int]]) -> tuple[int, int, str | None]:
+    """Cuánto ya está bajado en data/ (sin conectarse al SHN): (meses completos, total, última descarga)."""
+    cache = {}
+    try:
+        cache = json.loads((DATA / "shn_portada.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    anios = set(cache.get("anios") or [y for y, _ in periods])
+    validos = [(y, m) for y, m in periods if y in anios]
+    nombres = [n for _, n in cache.get("puertos") or []]
+    archivos = {p.stem: p for p in (DATA / "puertos").glob("*.json")} if (DATA / "puertos").exists() else {}
+    slugs = [slugify(n) for n in nombres] or list(archivos)
+    hechos, ultima = 0, None
+    for sl in slugs:
+        p = archivos.get(sl)
+        if not p:
+            continue
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        hechos += sum(1 for y, m in validos if mes_completo(doc, y, m))
+        if doc.get("actualizado") and (ultima is None or doc["actualizado"] > ultima):
+            ultima = doc["actualizado"]
+    return hechos, max(len(slugs) * len(validos), 1), ultima
+
+
+def hora_ar(iso: str | None) -> str:
+    if not iso:
+        return "nunca"
+    try:
+        d = datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(AR_TZ)
+        return d.strftime("%d/%m a las %H:%M")
+    except ValueError:
+        return iso
+
+
+def cartel(*lineas: str) -> None:
+    """Cartel bien visible en la ventana (va por la salida normal, no por el registro)."""
+    print("", flush=True)
+    print("  " + "=" * 62, flush=True)
+    for l in lineas:
+        print("   " + l, flush=True)
+    print("  " + "=" * 62, flush=True)
+
+
+def eventos_de_filas(filas: list[list[str]], y: int, m: int) -> list[dict]:
+    """Filas de la tabla tal como las copia el navegador: [día, día de semana, "Pleamar 04:20 2,37", …]."""
+    ultimo, out, vistos = monthrange(y, m)[1], [], set()
+    for f in filas:
+        if not f or not f[0].strip().isdigit() or not 1 <= int(f[0]) <= ultimo:
+            continue
+        dia = int(f[0])
+        for tx in f[1:]:
+            mh = HORA_RE.search(tx)
+            ma = ALT_RE.search(tx[mh.end():]) if mh else None
+            if not mh or not ma or int(mh[1]) > 23 or int(mh[2]) > 59 or (dia, mh[1], mh[2]) in vistos:
+                continue
+            vistos.add((dia, mh[1], mh[2]))
+            ff = fold(tx)
+            out.append({"fecha": date(y, m, dia).isoformat(), "hora": f"{int(mh[1]):02d}:{mh[2]}",
+                        "altura_m": float(ma[1].replace(",", ".").replace("−", "-")),
+                        "tipo": "pleamar" if "pleamar" in ff else "bajamar" if "bajamar" in ff else None})
+    return sorted(out, key=lambda e: (e["fecha"], e["hora"]))
+
+
+def importar(archivo: str) -> int:
+    """Incorpora el archivo que baja el navegador (bajar_mareas_navegador.js) a data/."""
+    try:
+        doc = json.loads(Path(archivo).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        log.error("no pude leer %s: %s", archivo, e)
+        return 2
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    (DATA / "puertos").mkdir(parents=True, exist_ok=True)
+    por_puerto: dict[str, dict] = {}
+    ok = mal = 0
+    failures = []
+    for t in doc.get("tablas", []):
+        cod, nom, y, m = t.get("codigo"), t.get("puerto") or "", int(t.get("anio") or 0), int(t.get("mes") or 0)
+        if t.get("error") or not (cod and nom and y and m):
+            mal += 1
+            continue
+        tit = fold(t.get("titulo", "")).replace("setiembre", "septiembre")
+        if f"{MESES[m - 1]}/{y}" not in tit or fold(nom) not in tit:  # tiene que ser el puerto, mes y año pedidos
+            mal += 1
+            failures.append({"puerto": nom.upper(), "periodo": f"{y}-{m:02d}", "error": "el título no coincide con lo pedido"})
+            continue
+        evs = eventos_de_filas(t.get("filas") or [], y, m)
+        if not evs:
+            mal += 1
+            continue
+        x = por_puerto.setdefault(cod, {"nom": nom, "ev": [], "ficha": {}})
+        x["ev"] += evs
+        if not x["ficha"] and t.get("ficha"):
+            x["ficha"] = ficha_de_datos(t["ficha"])
+        ok += 1
+    for cod, x in por_puerto.items():
+        merge_port(DATA / "puertos" / f"{slugify(x['nom'])}.json", cod, x["nom"], x["ev"], x["ficha"], now_iso)
+    if ok:
+        write_aggregates(now_iso, failures, [])
+    cartel(f"[IMPORTADO] {ok} meses de puerto incorporados a la carpeta data" + (f" ({mal} venían vacíos o con error)." if mal else "."),
+           "Ahora subí la carpeta data al repositorio en GitHub." if ok else "No había nada para incorporar.")
+    return 0 if ok else 2
+
+
 def mes_completo(doc: dict | None, y: int, m: int) -> bool:
     """True si el archivo del puerto ya tiene mareas para todos los días de ese mes."""
     if not doc:
@@ -360,11 +561,14 @@ def main() -> int:
     ap.add_argument("--max-minutos", type=float, default=0, help="corta ordenadamente pasado este tiempo (0 = sin límite)")
     ap.add_argument("--debug-dir", help="carpeta para guardar páginas del SHN cuando algo falla")
     ap.add_argument("--listar", action="store_true", help="muestra los puertos y años publicados y sale")
+    ap.add_argument("--importar", metavar="ARCHIVO", help="incorpora el .json que baja el navegador (bajar_mareas_navegador.js)")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s")
     t0 = time.monotonic()
+    if args.importar:
+        return importar(args.importar)
 
     global DEBUG_DIR
     if args.debug_dir:
@@ -375,13 +579,25 @@ def main() -> int:
              else datetime.now(AR_TZ).date())
     periods = months_to_fetch(start, args.meses)
 
+    h0, t0_, ult = avance_guardado(periods)
+    cartel(f"YA GUARDADO: {int(100 * h0 / t0_)}% ({h0} de {t0_} meses de puerto)",
+           f"Última vez que se bajaron mareas: {hora_ar(ult)}",
+           "Conectando con el SHN...")
     session = nueva_sesion()
     try:
         puertos, anios = leer_portada(session)
+        print("   [OK] La página principal del SHN respondió.", flush=True)
     except RuntimeError as e:
-        log.error("%s", e)
-        log.error("El SHN no responde (o cambió su página). No se modificó ningún dato; se reintenta en la próxima corrida.")
-        return 3
+        log.warning("%s", e)
+        # A veces la portada no carga pero las tablas por dirección directa sí: se sigue con la lista guardada.
+        cache = {}
+        try:
+            cache = json.loads((DATA / "shn_portada.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+        puertos = [tuple(x) for x in cache.get("puertos") or PUERTOS_CONOCIDOS]
+        anios = cache.get("anios") or ANIOS_CONOCIDOS
+        print(f"   [!] La página principal del SHN no responde: voy directo a la tabla de cada puerto ({len(puertos)} puertos).", flush=True)
     log.info("SHN: %d puertos, años publicados %s", len(puertos), ", ".join(map(str, anios)))
     if args.listar:
         for cod, nom in puertos:
@@ -412,10 +628,16 @@ def main() -> int:
         if meses:
             plan.append((cod, nom, meses))
     pendientes = sum(len(x[2]) for x in plan)
+    av = Avance(len(puertos) * len(validos), len(puertos) * len(validos) - pendientes)
+    bajados = 0
+    av.titulo()
     if not pendientes:
-        log.info("no falta nada: %d puertos completos de %d-%02d a %d-%02d", len(puertos), *validos[0], *validos[-1])
+        log.info("AVANCE: 100%% - no falta nada: %d puertos completos de %d-%02d a %d-%02d", len(puertos), *validos[0], *validos[-1])
+        cartel("[COMPLETO] Ya están todas las mareas: no falta nada.", "Subí la carpeta data a GitHub si todavía no lo hiciste.")
         return 0
-    log.info("a bajar: %d meses de %d puertos (%d-%02d a %d-%02d)", pendientes, len(plan), *validos[0], *validos[-1])
+    print(f"   Bajando lo que falta: {pendientes} meses de puerto...", flush=True)
+    log.info("AVANCE: %s. Faltan %d meses de %d puertos (%d-%02d a %d-%02d)",
+             av.texto(), pendientes, len(plan), *validos[0], *validos[-1])
 
     failures, skipped, total, muestra, scripts_vistos = [], [], 0, False, False
     caidas_seguidas, corte = 0, None
@@ -439,7 +661,9 @@ def main() -> int:
                 if not evs:
                     raise ValueError("la respuesta no contiene pleamares ni bajamares")
                 events += evs
-                log.info("[%2d/%d] %-48s %d-%02d  %3d mareas", n_p, len(plan), nom, y, m, len(evs))
+                av.sumar()
+                bajados += 1
+                log.info("%3d%% | %-48s %d-%02d  %3d mareas", av.pct, nom, y, m, len(evs))
             except RuntimeError as e:  # el SHN no respondió
                 caidas_seguidas += 1
                 log.warning("%s %d-%02d: el SHN no respondió (%d seguidas)", nom, y, m, caidas_seguidas)
@@ -459,7 +683,8 @@ def main() -> int:
                     skipped.append({"puerto": nom.upper(), "periodo": f"{y}-{m:02d}",
                                     "motivo": "sin pleamares/bajamares reconocibles"})
                     if not events:
-                        break  # no tiene tabla: no se consultan los otros meses de este puerto
+                        av.sumar(len(meses) - meses.index((y, m)))  # este puerto no tiene tabla: cuenta como resuelto
+                        break  # no se consultan los otros meses de este puerto
                 else:
                     log.error("%s %d-%02d: %s", nom, y, m, e)
                     failures.append({"puerto": nom.upper(), "periodo": f"{y}-{m:02d}", "error": str(e)})
@@ -474,8 +699,14 @@ def main() -> int:
         write_aggregates(now_iso, failures, skipped)
     if corte:
         log.warning("corrida cortada: %s. Se guardaron %d mareas; la próxima corrida sigue desde ahí.", corte, total)
+        log.warning("AVANCE: %s", av.texto())
+        cartel(("[PARCIAL] En este intento se bajaron " + str(bajados) + " meses de puerto." if bajados else
+                "[SIN DATOS] En este intento NO se bajó nada: el SHN dejó de responder."),
+               f"Guardado en total: {av.texto()}")
         return 3
-    log.info("listo: %d mareas, %d fallas, %d omitidos", total, len(failures), len(skipped))
+    log.info("listo: %d mareas, %d fallas, %d omitidos. AVANCE: %s", total, len(failures), len(skipped), av.texto())
+    cartel(f"[OK] En este intento se bajaron {bajados} meses de puerto." + (f" {len(failures)} dieron error." if failures else ""),
+           f"Guardado en total: {av.texto()}")
     if failures:
         return 1
     return 0 if total or skipped else 2
