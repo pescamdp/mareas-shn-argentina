@@ -2,12 +2,14 @@
 """Descarga las predicciones de pleamares y bajamares de los puertos patrones
 del Servicio de Hidrografía Naval (SHN) de la República Argentina.
 
-Fuente (página nueva del SHN, diciembre 2026):
+Fuente: la página de tablas de marea del SHN
   https://www.hidro.gov.ar/oceanografia/Tmareas/tabla-mareas.asp?op=1
-  Cada consulta es una dirección: ...?op=1&anio=2027&puerto=MARD&mes=1
+arma la tabla en el navegador con los datos públicos de
+  https://api.shn.gob.ar/tablas-marea   (/anios-disponibles, /puertos?ambito=continental,
+                                          /<PUERTO>/<AÑO>?mes=<MES>)
+y este programa lee esos mismos datos.
 
-La lista de puertos (con su código) y los años publicados se leen de la propia
-página. El sitio del SHN se cae seguido: con --faltantes se baja solo lo que
+La lista de puertos (con su código) y los años publicados se leen del SHN. El sitio del SHN se cae seguido: con --faltantes se baja solo lo que
 falta, lo bajado se guarda puerto por puerto y, si el SHN deja de responder, la
 corrida termina ordenada (código 3) y la próxima sigue desde ahí. Antes de guardar una tabla se verifica que el título de la respuesta
 corresponda al puerto, mes y año pedidos: si no coincide, no se guarda nada.
@@ -41,6 +43,8 @@ BASE = "https://www.hidro.gov.ar"
 PAGINA = os.environ.get("SHN_TABLA_URL", f"{BASE}/oceanografia/Tmareas/tabla-mareas.asp")
 OP = "1"  # Puertos del Río de la Plata y Litoral Marítimo Argentino Sudamericano
 FUENTE = f"{PAGINA}?op={OP}"
+API = os.environ.get("SHN_API", "https://api.shn.gob.ar/tablas-marea").rstrip("/")
+AMBITO = "continental"  # Puertos del Río de la Plata y Litoral Marítimo Argentino Sudamericano
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 AR_TZ = timezone(timedelta(hours=-3))  # el SHN publica en huso +3 (UTC-3)
@@ -205,6 +209,146 @@ def leer_portada(session) -> tuple[list[tuple[str, str]], list[int]]:
     return puertos, anios
 
 
+class SinDatos(ValueError):
+    """El SHN respondió, pero sin la tabla pedida (puerto o mes sin predicción, error del pedido)."""
+
+
+def api_get(session, ruta: str, retries: int = 2, timeout=(20, 60)):
+    """GET a la API del SHN. Devuelve el JSON. Si el SHN no responde: RuntimeError (se reintenta
+    más tarde). Si responde con un error del pedido (4xx) o algo que no es JSON: SinDatos."""
+    url = API + ruta
+    last = None
+    for n in range(1, retries + 1):
+        try:
+            r = session.get(url, timeout=timeout, headers={"Accept": "application/json"},
+                            verify=os.environ.get("SHN_VERIFY_SSL", "1") != "0")
+        except requests.RequestException as e:
+            last = e
+            log.warning("intento %d/%d falló (%s): %s", n, retries, url, e)
+            if n < retries:
+                time.sleep(5 * n)
+            continue
+        if r.status_code >= 500:
+            last = f"HTTP {r.status_code}"
+            log.warning("intento %d/%d: el SHN respondió %s (%s)", n, retries, r.status_code, url)
+            if n < retries:
+                time.sleep(5 * n)
+            continue
+        try:
+            data = r.json()
+        except ValueError:
+            guardar(f"no_json_{re.sub(r'[^A-Za-z0-9]+', '_', ruta).strip('_')}.html", r.text)
+            raise SinDatos(f"el SHN devolvió algo que no es una tabla (HTTP {r.status_code})")
+        if not r.ok:
+            msg = ""
+            errs = data.get("errors") if isinstance(data, dict) else None
+            if isinstance(errs, dict):
+                for v in errs.values():
+                    if v:
+                        msg = v[0] if isinstance(v, list) else str(v)
+                        break
+            raise SinDatos(msg or f"el SHN respondió HTTP {r.status_code}")
+        return data
+    raise RuntimeError(f"no se pudo obtener {url}: {last}")
+
+
+def leer_listas_api(session) -> tuple[list[tuple[str, str]], list[int]]:
+    """Puertos [(código, nombre)] y años publicados, de la API del SHN."""
+    anios_raw = api_get(session, "/anios-disponibles", retries=1, timeout=(15, 30))
+    puertos_raw = api_get(session, f"/puertos?ambito={AMBITO}", retries=1, timeout=(15, 30))
+    anios = sorted({int(a) for a in (anios_raw or []) if str(a).strip().isdigit()})
+    puertos = [(str(p.get("codigo", "")).strip().upper(), clean(str(p.get("nombre", ""))))
+               for p in (puertos_raw or []) if isinstance(p, dict)]
+    puertos = [(c, n) for c, n in puertos if c and n]
+    if not puertos or not anios:
+        raise RuntimeError("la lista de puertos o de años del SHN vino vacía")
+    try:  # se guarda para poder seguir aunque, la próxima vez, la lista no responda
+        cache = {"puertos": puertos, "anios": anios}
+        f = DATA / "shn_portada.json"
+        if not f.exists() or json.loads(f.read_text(encoding="utf-8")) != json.loads(json.dumps(cache)):
+            DATA.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except (OSError, ValueError):
+        pass
+    return puertos, anios
+
+
+def coord(v, hemis: str) -> float | None:
+    """Latitud/longitud del SHN: número decimal o texto en grados (38° 02,5' S)."""
+    if v is None or v == "":
+        return None
+    if isinstance(v, (int, float)):
+        return round(float(v), 5)
+    t = str(v).strip()
+    if re.fullmatch(r"[-−]?\d+(?:[.,]\d+)?", t):
+        return round(float(t.replace(",", ".").replace("−", "-")), 5)
+    return grados(t, hemis)
+
+
+def eventos_api(d: dict, y: int, m: int) -> dict[tuple[int, int], list[dict]]:
+    """Pleamares y bajamares que trae una respuesta de la API, agrupadas por (año, mes).
+    El SHN no rotula cada marea: como en su página, es pleamar si supera a la altura anterior
+    (o a la siguiente, para la primera)."""
+    if not isinstance(d, dict):
+        return {}
+    if (d.get("puerto") or {}).get("antartida") is True:
+        return {}  # puertos antárticos: solo alturas horarias
+    lista = []
+    for a in d.get("alturas") or []:
+        fh, h = (a or {}).get("fechaHora"), (a or {}).get("altura")
+        if not isinstance(fh, str) or h in (None, "") or not re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", fh):
+            continue
+        try:
+            h = float(str(h).replace(",", "."))
+        except ValueError:
+            continue
+        lista.append((fh[:10], fh[11:16], h))
+    lista.sort()
+    out: dict[tuple[int, int], list[dict]] = {}
+    vistos = set()
+    for i, (f, hh, h) in enumerate(lista):
+        if (f, hh) in vistos:
+            continue
+        vistos.add((f, hh))
+        prev = lista[i - 1][2] if i > 0 else None
+        nxt = lista[i + 1][2] if i < len(lista) - 1 else None
+        up = h > prev if prev is not None else (nxt is not None and h > nxt)
+        out.setdefault((int(f[:4]), int(f[5:7])), []).append(
+            {"fecha": f, "hora": hh, "altura_m": h, "tipo": "pleamar" if up else "bajamar"})
+    return out
+
+
+def ficha_api(d: dict) -> dict:
+    p, nm = (d.get("puerto") or {}), (d.get("nivelMedio") or {})
+    out = {}
+    lat, lng = coord(p.get("latitud"), "lat"), coord(p.get("longitud"), "lng")
+    if lat is not None and lng is not None and -90 <= lat <= 90 and -180 <= lng <= 180:
+        out["lat"], out["lng"] = lat, lng
+    mh = re.search(r"([+-]?)\s*(\d{1,2})", str(p.get("husoHorario") or ""))
+    if mh:  # el SHN escribe "+3" para la hora argentina (UTC-3)
+        out["huso_horario"] = f"UTC{'+' if mh[1] == '-' else '-'}{int(mh[2])}"
+    try:
+        if nm.get("nivelMedio") not in (None, ""):
+            out["nivel_medio_m"] = float(str(nm["nivelMedio"]).replace(",", "."))
+    except ValueError:
+        pass
+    return out
+
+
+def mes_entero(evs: list[dict], y: int, m: int) -> bool:
+    dias = {e["fecha"] for e in evs}
+    return len(dias) >= monthrange(y, m)[1]
+
+
+def consultar_api(session, codigo: str, nombre: str, y: int, m: int) -> dict:
+    d = api_get(session, f"/{codigo}/{y}?mes={m}")
+    p = (d or {}).get("puerto") or {} if isinstance(d, dict) else {}
+    cod_r, nom_r = str(p.get("codigo") or "").upper(), fold(str(p.get("nombre") or ""))
+    if (cod_r and cod_r != codigo.upper()) or (not cod_r and nom_r and nom_r != fold(nombre)):
+        raise SinDatos(f"la respuesta corresponde a otro puerto ({p.get('nombre') or cod_r})")
+    return d
+
+
 def consultar(session, codigo: str, y: int, m: int) -> str:
     r = request(session, PAGINA, params={"op": OP, "anio": y, "puerto": codigo, "mes": m})
     return r.text
@@ -354,7 +498,7 @@ def merge_port(path: Path, codigo: str, nombre: str, new_events: list[dict], fic
     doc = {"puerto": nombre.upper(), "slug": slugify(nombre), "huso_horario": "UTC-3", "mareas": []}
     if path.exists():
         doc.update(json.loads(path.read_text(encoding="utf-8")))
-    doc["fuente"] = FUENTE
+    doc["fuente"] = f"{API}/{codigo}"
     doc["codigo_shn"] = codigo
     doc.update(ficha)
     # los días que llegan de nuevo reemplazan completos a los guardados (evita duplicados si cambia un minuto)
@@ -519,6 +663,24 @@ def importar(archivo: str) -> int:
         if t.get("error") or not (cod and nom and y and m):
             mal += 1
             continue
+        if isinstance(t.get("data"), dict):  # formato nuevo: la respuesta de la API del SHN tal cual
+            d = t["data"]
+            p = d.get("puerto") or {}
+            cod_r, nom_r = str(p.get("codigo") or "").upper(), fold(str(p.get("nombre") or ""))
+            if (cod_r and cod_r != str(cod).upper()) or (not cod_r and nom_r and nom_r != fold(nom)):
+                mal += 1
+                failures.append({"puerto": nom.upper(), "periodo": f"{y}-{m:02d}", "error": "la respuesta corresponde a otro puerto"})
+                continue
+            evs = eventos_api(d, y, m).get((y, m), [])
+            if not evs:
+                mal += 1
+                continue
+            x = por_puerto.setdefault(cod, {"nom": nom, "ev": [], "ficha": {}})
+            x["ev"] += evs
+            if not x["ficha"]:
+                x["ficha"] = ficha_api(d)
+            ok += 1
+            continue
         tit = fold(t.get("titulo", "")).replace("setiembre", "septiembre")
         if f"{MESES[m - 1]}/{y}" not in tit or fold(nom) not in tit:  # tiene que ser el puerto, mes y año pedidos
             mal += 1
@@ -585,9 +747,9 @@ def main() -> int:
            "Conectando con el SHN...")
     session = nueva_sesion()
     try:
-        puertos, anios = leer_portada(session)
-        print("   [OK] La página principal del SHN respondió.", flush=True)
-    except RuntimeError as e:
+        puertos, anios = leer_listas_api(session)
+        print("   [OK] El SHN respondió.", flush=True)
+    except (RuntimeError, ValueError) as e:
         log.warning("%s", e)
         # A veces la portada no carga pero las tablas por dirección directa sí: se sigue con la lista guardada.
         cache = {}
@@ -597,7 +759,7 @@ def main() -> int:
             pass
         puertos = [tuple(x) for x in cache.get("puertos") or PUERTOS_CONOCIDOS]
         anios = cache.get("anios") or ANIOS_CONOCIDOS
-        print(f"   [!] La página principal del SHN no responde: voy directo a la tabla de cada puerto ({len(puertos)} puertos).", flush=True)
+        print(f"   [!] La lista de puertos del SHN no responde: sigo con la guardada ({len(puertos)} puertos).", flush=True)
     log.info("SHN: %d puertos, años publicados %s", len(puertos), ", ".join(map(str, anios)))
     if args.listar:
         for cod, nom in puertos:
@@ -644,22 +806,31 @@ def main() -> int:
     for n_p, (cod, nom, meses) in enumerate(plan, 1):
         events: list[dict] = []
         ficha: dict = {}
+        ya_venidos: dict[tuple[int, int], list[dict]] = {}  # meses enteros que vinieron en otra respuesta
         for (y, m) in meses:
             if args.max_minutos and time.monotonic() - t0 > args.max_minutos * 60:
                 corte = f"se llegó al límite de {args.max_minutos:g} minutos"
                 break
             html = None
             try:
-                html = consultar(session, cod, y, m)
-                caidas_seguidas = 0
-                if not muestra:
-                    guardar("muestra.html", html)
-                    muestra = True
-                evs = parse_tabla(html, nom, y, m)
-                if not ficha:
-                    ficha = parse_ficha(html)
+                if (y, m) in ya_venidos:
+                    evs = ya_venidos.pop((y, m))
+                else:
+                    d = consultar_api(session, cod, nom, y, m)
+                    html = json.dumps(d, ensure_ascii=False)
+                    caidas_seguidas = 0
+                    if not muestra:
+                        guardar("muestra.json", html)
+                        muestra = True
+                    por_mes = eventos_api(d, y, m)
+                    evs = por_mes.pop((y, m), [])
+                    for k, v in por_mes.items():  # si la respuesta trae otros meses enteros, se aprovechan
+                        if k in meses and mes_entero(v, *k):
+                            ya_venidos[k] = v
+                    if not ficha:
+                        ficha = ficha_api(d)
                 if not evs:
-                    raise ValueError("la respuesta no contiene pleamares ni bajamares")
+                    raise SinDatos("la respuesta no contiene pleamares ni bajamares")
                 events += evs
                 av.sumar()
                 bajados += 1
@@ -672,12 +843,7 @@ def main() -> int:
                     break
             except Exception as e:  # noqa: BLE001
                 if html is not None and isinstance(e, ValueError):
-                    # se guarda la página para ver qué cambió (y, una vez, los scripts del SHN por si
-                    # la tabla la arma JavaScript en el navegador)
-                    guardar(f"{cod}_{y}-{m:02d}.html", html)
-                    if not scripts_vistos:
-                        guardar_scripts(session, html)
-                        scripts_vistos = True
+                    guardar(f"{cod}_{y}-{m:02d}.json", html)  # se guarda la respuesta para ver qué cambió
                 if any(k in fold(nom) for k in SOLO_HORARIOS) and isinstance(e, ValueError):
                     log.info("%s: sin tabla de pleamares/bajamares (solo alturas horarias), se omite", nom)
                     skipped.append({"puerto": nom.upper(), "periodo": f"{y}-{m:02d}",
@@ -688,7 +854,8 @@ def main() -> int:
                 else:
                     log.error("%s %d-%02d: %s", nom, y, m, e)
                     failures.append({"puerto": nom.upper(), "periodo": f"{y}-{m:02d}", "error": str(e)})
-            time.sleep(args.pausa)
+            if html is not None:
+                time.sleep(args.pausa)
         if events:  # lo bajado se guarda aunque la corrida se corte
             merge_port(DATA / "puertos" / f"{slugify(nom)}.json", cod, nom, events, ficha, now_iso)
             total += len(events)
