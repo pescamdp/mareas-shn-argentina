@@ -7,6 +7,12 @@ on:
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
+  # Plan B: el archivo mareas_shn_....json que baja el navegador (celular o PC) se sube a la raíz del
+  # repositorio con "Add file → Upload files"; esta tarea lo incorpora a data/ y lo borra.
+  push:
+    paths:
+      - "mareas_shn_*.json"
+      - "importar/*.json"
 
 permissions:
   contents: write
@@ -30,19 +36,36 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
+      - name: Incorporar lo bajado con el navegador
+        run: |
+          shopt -s nullglob
+          for f in mareas_shn_*.json importar/*.json; do
+            echo "Incorporando $f"
+            if python scripts/shn_mareas.py --importar "$f"; then
+              rm -f "$f"
+              echo "### ✅ Incorporado $f" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning title=Archivo sin datos útiles::$f no traía mareas que se pudieran usar; quedó en el repositorio para revisarlo."
+            fi
+          done
+
       # Códigos de salida: 0 bien · 3 el SHN no respondió o se cortó (no es falla: se reintenta solo)
       # 1 o 2 la página del SHN cambió o vino con datos que no coinciden (eso sí hay que revisarlo)
       - name: Descargar mareas (lo que falte, de este mes a 12 meses adelante)
         id: scrape
+        if: github.event_name != 'push'
         continue-on-error: true
         run: |
           set +e
           python scripts/shn_mareas.py --meses 13 --faltantes --max-minutos 35 --debug-dir debug
           rc=$?
           if [ "$rc" = "3" ]; then
-            echo "El SHN no respondió o se cortó: lo bajado queda guardado y se reintenta en la próxima corrida."
+            # queda en verde (no es una falla), pero con un aviso amarillo bien visible en la página de la corrida
+            echo "::warning title=El SHN no respondió::No se bajaron mareas nuevas en esta corrida (o se cortó a mitad: lo bajado quedó guardado). Se reintenta sola en 3 horas."
+            echo "### ⚠️ El SHN no respondió: no se bajaron mareas nuevas. Se reintenta en 3 horas." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          [ "$rc" = "0" ] && echo "### ✅ Mareas al día (lo que faltaba quedó bajado)." >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
       - name: Guardar HTML crudo si algo falló
@@ -57,11 +80,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add -A data
+          for f in $(git ls-files 'mareas_shn_*.json' 'importar/*.json'); do [ -e "$f" ] || git rm -q --cached "$f"; done
           if git diff --cached --quiet; then
             echo "Sin cambios."
           else
-            git commit -m "mareas: actualización $(date -u +%F)"
+            git commit -m "mareas: actualización $(date -u +%F)$([ "$GITHUB_EVENT_NAME" = push ] && echo ' (bajadas con el navegador)')"
             git push
           fi
 
